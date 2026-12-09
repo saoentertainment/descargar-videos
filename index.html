@@ -633,16 +633,25 @@ yt-dlp.exe --cookies cookies.txt "ENLACE"
     <h2>🚀 Comandos Avanzados</h2>
     
     <details>
-      <summary>🎵 Descargar SOLO el audio (MP3 de alta calidad)</summary>
+      <summary>🎵 Descargar una PLAYLIST completa solo en MP3 (ordenada)</summary>
+      <p>El comando perfecto para bajar todo un setlist o los discos de una banda manteniendo el orden original de los temas:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copiar(this)">📋 Copiar</button>
+yt-dlp.exe -x --audio-format mp3 --audio-quality 0 -o "%(playlist_title)s\%(playlist_index)02d - %(title)s.%(ext)s" "LINK_DE_LA_PLAYLIST"
+      </div>
+      <ul>
+        <li><code>-x --audio-format mp3</code> = Extrae solo audio en MP3</li>
+        <li><code>--audio-quality 0</code> = Máxima calidad</li>
+        <li><code>-o "%(playlist_title)s\...</code> = Crea una carpeta con el nombre de la lista y numera los temas (01, 02...)</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>🎵 Descargar SOLO el audio de un video (MP3 de alta calidad)</summary>
       <div class="code-block">
         <button class="copy-btn" onclick="copiar(this)">📋 Copiar</button>
 yt-dlp.exe -x --audio-format mp3 --audio-quality 0 "ENLACE"
       </div>
-      <ul>
-        <li><code>-x</code> = extraer solo audio</li>
-        <li><code>--audio-format mp3</code> = convertir a MP3</li>
-        <li><code>--audio-quality 0</code> = máxima calidad</li>
-      </ul>
     </details>
     
     <details>
